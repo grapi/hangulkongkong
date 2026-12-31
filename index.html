@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글콩콩 — 펜으로 쓰는 유아 한글</title>
+<meta name="description" content="보는 한글 말고, 쓰는 한글. 아이가 펜으로 쓴 글자를 알아보고 자음·모음 자리까지 봐 주는 4~7세 한글 떼기 앱. 광고·구독 없음.">
+<meta property="og:title" content="한글콩콩 — 펜으로 쓰는 유아 한글">
+<meta property="og:description" content="아이가 펜으로 쓴 글자를 알아보고 자음·모음 자리까지 봐 주는 4~7세 한글 떼기 앱">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/chipmunk.png">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#">한글콩콩</a>
+    <a class="btn btn-small" href="#notify">출시 알림 받기</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 첫 화면: 쓰기 칸에 '가'가 써지고 판정이 나오는 장면 -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>보는 한글 말고,<br>쓰는 한글</h1>
+      <p class="lead">아이가 펜으로 글자를 쓰면 한글콩콩이 알아보고, 자음과 모음이 제자리에 있는지까지 봐 줘요. 4~7세 한글 떼기를 놀이처럼.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#notify">출시 알림 받기</a>
+        <span class="note">Android 태블릿용 · Google Play 출시 준비 중</span>
+      </div>
+    </div>
+
+    <figure class="pad" aria-label="쓰기 칸에 '가'를 쓰면 잘 썼다고 알려 주는 장면">
+      <div class="pad-model" aria-hidden="true">가</div>
+      <svg class="pad-box" viewBox="0 0 200 200" aria-hidden="true">
+        <rect x="4" y="4" width="192" height="192" rx="10" class="pad-frame"/>
+        <line x1="100" y1="10" x2="100" y2="190" class="pad-guide"/>
+        <line x1="10" y1="100" x2="190" y2="100" class="pad-guide"/>
+        <!-- ㄱ -->
+        <path class="ink s1" d="M38 58 H96 Q96 110 52 150" pathLength="1"/>
+        <!-- ㅏ -->
+        <path class="ink s2" d="M136 34 V168" pathLength="1"/>
+        <path class="ink s3" d="M138 98 H170" pathLength="1"/>
+      </svg>
+      <div class="pad-foot">
+        <p class="pad-say">ㄱ은 왼쪽, ㅏ는 오른쪽. 잘 썼어요!</p>
+        <img class="pad-buddy" src="img/chipmunk.png" alt="도토리를 든 다람쥐" width="512" height="512">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 공감 -->
+<section class="band">
+  <div class="wrap">
+    <h2>이런 고민, 한 번쯤 해 보셨죠</h2>
+    <ul class="worries">
+      <li>“여섯 살인데, 한글 떼기는 언제 어떻게 시작하지?”</li>
+      <li>“영상만 보는 앱은 손에 남는 게 없는 것 같아요.”</li>
+      <li>“따라 쓰기는 잘하는데, 혼자 쓰라고 하면 ㅏ를 왼쪽에 써요.”</li>
+    </ul>
+    <p class="answer">한글콩콩은 듣고, 만들고, 따라 쓰고, 마지막에 <strong>혼자 쓰기</strong>까지 가도록 만든 앱이에요.</p>
+  </div>
+</section>
+
+<!-- 놀이 다섯 가지: 실제 배우는 순서 -->
+<section class="path-sec">
+  <div class="wrap">
+    <h2>다섯 가지 놀이, 배우는 순서대로</h2>
+    <ol class="path">
+      <li>
+        <span class="cell">ㄱ</span>
+        <h3>자모 친구</h3>
+        <p>자음·모음·쌍자음·겹받침 48자 카드. 누르면 이름과 소리, 예시 낱말을 읽어 줘요.</p>
+      </li>
+      <li>
+        <span class="cell">고</span>
+        <h3>글자 만들기</h3>
+        <p>자음 → 모음 → 받침 순서로, 지금 고를 블록만 크게 보여 줘요. 끌어다 붙이면 글자가 돼요. 쌍자음·이중모음도 있어요.</p>
+      </li>
+      <li>
+        <span class="cell trace">ㄴ</span>
+        <h3>따라 쓰기</h3>
+        <p>쌍자음·이중모음까지 자모 40자를 시작점과 화살표를 보며 획순대로 따라 써요. 획마다 봐 줘요.</p>
+      </li>
+      <li class="key">
+        <span class="cell">나</span>
+        <h3>혼자 쓰기</h3>
+        <p>왼쪽 글자를 보고 오른쪽 칸에 펜으로 직접 써요. 글자를 알아보고 자리까지 확인해요.</p>
+      </li>
+      <li>
+        <span class="cell">🦋</span>
+        <h3>낱말 놀이</h3>
+        <p>그림 보고 낱말 고르기, 소리 듣고 글자 고르기. 자주 틀린 글자는 더 자주 나와요.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 캐릭터: 콩콩이와 친구 20마리 -->
+<section class="friends-sec">
+  <div class="wrap">
+    <h2>콩콩이와 친구들</h2>
+    <p class="lead-sm">주인공 다람쥐 <strong>콩콩이</strong>와 친구 20마리가 함께해요. 놀이를 마칠 때마다 스티커로 하나씩 모으고, 스티커를 누르면 이름을 불러 줘요.</p>
+    <ul class="friends">
+      <li><img src="img/friends/chipmunk.webp" alt="다람쥐 콩콩이" width="192" height="192" loading="lazy"><b>콩콩이</b><span>다람쥐</span></li>
+      <li><img src="img/friends/hamster.webp" alt="햄스터 볼볼이" width="192" height="192" loading="lazy"><b>볼볼이</b><span>햄스터</span></li>
+      <li><img src="img/friends/bear.webp" alt="곰 곰곰이" width="192" height="192" loading="lazy"><b>곰곰이</b><span>곰</span></li>
+      <li><img src="img/friends/tiger.webp" alt="호랑이 어흥이" width="192" height="192" loading="lazy"><b>어흥이</b><span>호랑이</span></li>
+      <li><img src="img/friends/hippo.webp" alt="하마 뽀뽀" width="192" height="192" loading="lazy"><b>뽀뽀</b><span>하마</span></li>
+      <li><img src="img/friends/elephant.webp" alt="코끼리 코코" width="192" height="192" loading="lazy"><b>코코</b><span>코끼리</span></li>
+      <li><img src="img/friends/koala.webp" alt="코알라 말랑이" width="192" height="192" loading="lazy"><b>말랑이</b><span>코알라</span></li>
+      <li><img src="img/friends/puppy.webp" alt="강아지 바둑이" width="192" height="192" loading="lazy"><b>바둑이</b><span>강아지</span></li>
+      <li><img src="img/friends/sloth.webp" alt="나무늘보 느루" width="192" height="192" loading="lazy"><b>느루</b><span>나무늘보</span></li>
+      <li><img src="img/friends/deer.webp" alt="사슴 사뿐이" width="192" height="192" loading="lazy"><b>사뿐이</b><span>사슴</span></li>
+      <li><img src="img/friends/sheep.webp" alt="양 몽실이" width="192" height="192" loading="lazy"><b>몽실이</b><span>양</span></li>
+      <li><img src="img/friends/panda.webp" alt="판다 통통이" width="192" height="192" loading="lazy"><b>통통이</b><span>판다</span></li>
+      <li><img src="img/friends/penguin.webp" alt="펭귄 뒤뚱이" width="192" height="192" loading="lazy"><b>뒤뚱이</b><span>펭귄</span></li>
+      <li><img src="img/friends/chick.webp" alt="병아리 삐약이" width="192" height="192" loading="lazy"><b>삐약이</b><span>병아리</span></li>
+      <li><img src="img/friends/fox.webp" alt="여우 단풍이" width="192" height="192" loading="lazy"><b>단풍이</b><span>여우</span></li>
+      <li><img src="img/friends/raccoon.webp" alt="너구리 구리" width="192" height="192" loading="lazy"><b>구리</b><span>너구리</span></li>
+      <li><img src="img/friends/cat.webp" alt="고양이 나비" width="192" height="192" loading="lazy"><b>나비</b><span>고양이</span></li>
+      <li><img src="img/friends/pig.webp" alt="돼지 꿀꿀이" width="192" height="192" loading="lazy"><b>꿀꿀이</b><span>돼지</span></li>
+      <li><img src="img/friends/hedgehog.webp" alt="고슴도치 도치" width="192" height="192" loading="lazy"><b>도치</b><span>고슴도치</span></li>
+      <li><img src="img/friends/lion.webp" alt="사자 라온이" width="192" height="192" loading="lazy"><b>라온이</b><span>사자</span></li>
+      <li><img src="img/friends/giraffe.webp" alt="기린 키키" width="192" height="192" loading="lazy"><b>키키</b><span>기린</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 재미 요소 -->
+<section class="fun-sec">
+  <div class="wrap">
+    <h2>잘하면 신나게, 쓰는 손끝도 즐겁게</h2>
+    <ul class="fun">
+      <li><span class="fun-icon" aria-hidden="true">🎆</span><h3>맞히면 폭죽</h3><p>글자를 맞히면 화면 가득 폭죽이 펑! 터지고 소리가 나요.</p></li>
+      <li><span class="fun-icon" aria-hidden="true">💧</span><h3>펜 끝에 물방울</h3><p>따라 쓰기·혼자 쓰기에서 펜으로 그으면 물방울이 톡톡 튀어요. 그림판에서는 반짝반짝.</p></li>
+      <li><span class="fun-icon" aria-hidden="true">🐿️</span><h3>캐릭터에 색이 차올라요</h3><p>메뉴마다 10개를 할 때마다 회색 캐릭터에 색이 한 칸씩 채워져요. 다 채우면 반짝!</p></li>
+      <li><span class="fun-icon" aria-hidden="true">🎵</span><h3>메뉴마다 다른 배경음악</h3><p>자모 친구는 잔잔하게, 글자 만들기는 경쾌하게, 쓰기는 차분하게. 목소리 안내가 나올 때는 작아지고, 보호자 설정에서 끌 수도 있어요.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 대표 기능: 혼자 쓰기 판정 -->
+<section class="judge">
+  <div class="wrap judge-in">
+    <div class="judge-copy">
+      <h2>틀린 곳을 짚어 주고, 다시 써 보게 해요</h2>
+      <p>혼자 쓰기는 두 가지를 봐요. 무슨 글자를 썼는지, 그리고 자음과 모음이 제자리에 있는지. 자리가 틀리면 어디에 써야 하는지 칸에 색으로 보여 주고 말로 알려 줘요.</p>
+      <p>틀려도 감점이나 빨간 X는 없어요. “다시 해 볼까?” 하고 한 번 더 기회를 줘요.</p>
+      <p>맞게 썼는데 틀렸다고 나오면 “맞게 썼어요”를 눌러 두세요. 모아 둔 글씨로 판정을 더 정확하게 고쳐요.</p>
+    </div>
+    <div class="compare">
+      <figure class="mini">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="4" y="4" width="192" height="192" rx="10" class="pad-frame"/>
+          <rect x="104" y="12" width="84" height="176" rx="8" class="hint-zone"/>
+          <line x1="100" y1="10" x2="100" y2="190" class="pad-guide"/>
+          <line x1="10" y1="100" x2="190" y2="100" class="pad-guide"/>
+          <path class="ink still" d="M52 34 V168 M54 98 H84"/>
+          <path class="ink still" d="M110 58 H168 Q168 110 124 150"/>
+        </svg>
+        <figcaption><span class="tag try">다시 해 볼까?</span>ㅏ는 오른쪽에 써 볼까?</figcaption>
+      </figure>
+      <figure class="mini">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="4" y="4" width="192" height="192" rx="10" class="pad-frame"/>
+          <line x1="100" y1="10" x2="100" y2="190" class="pad-guide"/>
+          <line x1="10" y1="100" x2="190" y2="100" class="pad-guide"/>
+          <path class="ink still" d="M38 58 H96 Q96 110 52 150 M136 34 V168 M138 98 H170"/>
+        </svg>
+        <figcaption><span class="tag ok">잘 썼어요</span>스티커를 받아요</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 배운 글자로 더 놀기 -->
+<section class="more">
+  <div class="wrap">
+    <h2>배운 글자로 더 놀아요</h2>
+    <div class="more-grid">
+      <figure class="canvas">
+        <img src="img/coloring-chipmunk.png" alt="색칠하기 전 다람쥐 선 그림" width="512" height="512">
+        <figcaption>
+          <h3>그림판</h3>
+          <p>연필·색연필·크레용·붓·페인트로 빈 종이에 그리거나, 콩콩이와 친구 21마리, 배운 글자 60여 개를 골라 색칠해요. 반짝이 색과 무지개 색도 있고, 페인트는 선 밖으로 넘치지 않아요. 다 그린 그림은 저장해서 “내 그림”에서 다시 보고 이어 그릴 수 있어요.</p>
+        </figcaption>
+      </figure>
+      <div class="more-side">
+        <div>
+          <h3>낱말 만들기</h3>
+          <p>그림을 보고 블록으로 낱말을 한 글자씩 만들어요. 🍎를 보고 “사”, “과”.</p>
+        </div>
+        <div>
+          <h3>내 낱말</h3>
+          <p>아이 이름, 가족, 좋아하는 것처럼 우리 집 낱말을 보호자가 넣으면 낱말 놀이와 색칠에 나와요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 학습지 인쇄 -->
+<section class="paper-sec">
+  <div class="wrap paper-in">
+    <div class="paper-copy">
+      <h2>종이로도 연습해요</h2>
+      <p>보호자 메뉴에서 자음·모음·쌍자음·이중모음·겹받침을 골라 A4 학습지로 인쇄할 수 있어요.</p>
+      <ul class="checks">
+        <li><strong>따라 쓰기 학습지</strong> 본보기 글자와 획순 번호, 흐린 글자 따라 쓰기, 혼자 쓰는 빈칸</li>
+        <li><strong>글자 카드</strong> 큰 글자와 이름, 예시 그림·낱말. 잘라서 카드놀이나 벽에 붙이기</li>
+        <li><strong>색칠 학습지</strong> 속이 빈 큰 글자를 크레용으로 색칠</li>
+      </ul>
+      <p class="aside">프린터로 바로 인쇄하거나, PDF로 저장해서 메일·메신저로 보낼 수 있어요. 획순은 앱의 따라 쓰기와 같아요.</p>
+    </div>
+    <figure class="paper-sample">
+      <img src="img/worksheet-vowel.png" alt="모음 따라 쓰기 학습지: 본보기 글자에 획순 번호, 흐린 글자 세 칸과 빈칸 두 칸" width="600" height="849" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- 부모 안심 -->
+<section class="band">
+  <div class="wrap">
+    <h2>부모님이 안심할 수 있게</h2>
+    <ul class="checks">
+      <li><strong>광고가 없어요.</strong> 구독도 없어요.</li>
+      <li><strong>결제는 부모 확인 뒤에만.</strong> 아이 화면에는 결제 버튼이 없어요.</li>
+      <li><strong>하루 사용 시간을 정할 수 있어요.</strong> 시간이 되면 “오늘은 끝!” 화면이 나와요.</li>
+      <li><strong>보호자 메뉴는 잠겨 있어요.</strong> 어른 문제를 풀어야 들어갈 수 있어요.</li>
+      <li><strong>학습 기록을 볼 수 있어요.</strong> 어떤 글자를 잘하고 어떤 글자를 헷갈리는지.</li>
+      <li><strong>기록은 태블릿 안에만 저장돼요.</strong> 아이 정보를 서버로 보내지 않아요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 나이별 -->
+<section class="ages-sec">
+  <div class="wrap">
+    <h2>나이에 맞춰 이렇게 시작해요</h2>
+    <ol class="ages">
+      <li><span class="age">4세</span><p>자모 친구로 글자 이름과 소리에 익숙해지기</p></li>
+      <li><span class="age">5세</span><p>글자 만들기와 따라 쓰기로 글자 모양 익히기</p></li>
+      <li><span class="age">6~7세</span><p>혼자 쓰기와 받침 글자, 낱말 놀이로 한글 떼기</p></li>
+    </ol>
+    <p class="aside">아이마다 속도가 달라요. 보호자 설정에서 판정 난이도와 받침 단계를 조절할 수 있어요.</p>
+  </div>
+</section>
+
+<!-- 무료 / 전체 열기 -->
+<section class="price">
+  <div class="wrap">
+    <h2>무료로 먼저 해 보세요</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">무료</th><th scope="col">전체 열기 (한 번 결제)</th></tr></thead>
+        <tbody>
+          <tr><td>자모 친구</td><td>낱말 만들기</td></tr>
+          <tr><td>글자 만들기</td><td>그림판 (그리기·캐릭터 색칠·글자 색칠)</td></tr>
+          <tr><td>따라 쓰기</td><td>내 낱말 넣기</td></tr>
+          <tr><td>혼자 쓰기, 낱말 놀이, 스티커판</td><td>앞으로 추가되는 놀이</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside">무료 범위와 가격은 출시 때 확정해요. 구독이 아니라 한 번만 결제해요.</p>
+  </div>
+</section>
+
+<!-- 만든 이야기 -->
+<section class="story">
+  <div class="wrap story-in">
+    <h2>우리 아이를 위해 만든 앱</h2>
+    <p>한글콩콩은 유치원생 아이를 둔 부모가 아이의 한글 공부를 위해 직접 만든 앱이에요. AI(Claude)와 함께 기획하고 만들었고, 아이가 매일 태블릿으로 쓰면서 고쳐 왔어요. 펜 글씨 판정의 허용 범위도 아이가 실제로 쓴 글씨를 보며 맞췄어요.</p>
+    <p class="aside">만든 이야기는 블로그에 차근차근 올릴 예정이에요.</p>
+  </div>
+</section>
+
+<!-- 자주 묻는 질문 -->
+<section class="faq">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>펜이 꼭 있어야 하나요?</summary>
+      <p>펜으로 쓰는 게 가장 좋아요. 손바닥이 닿아도 선이 그어지지 않거든요. 펜이 없으면 보호자 설정에서 “손가락도 허용”을 켜면 손가락으로도 쓸 수 있어요.</p>
+    </details>
+    <details>
+      <summary>휴대폰에서도 되나요?</summary>
+      <p>가로 화면 태블릿에 맞춰 만들었어요. 글자를 크게 쓰고 펜을 쓰려면 10인치 이상 Android 태블릿을 권해요.</p>
+    </details>
+    <details>
+      <summary>인터넷이 있어야 하나요?</summary>
+      <p>처음 한 번, 글씨를 알아보는 필기 모델(약 20MB)을 받을 때만 인터넷이 필요해요. 그 뒤로는 인터넷 없이 쓸 수 있어요.</p>
+    </details>
+    <details>
+      <summary>몇 살부터 쓸 수 있나요?</summary>
+      <p>글자 이름과 소리를 듣는 놀이는 4세부터, 펜으로 혼자 쓰기는 5~7세에 잘 맞아요.</p>
+    </details>
+    <details>
+      <summary>무료로 어디까지 되나요?</summary>
+      <p>한글을 배우는 다섯 가지 놀이(자모 친구, 글자 만들기, 따라 쓰기, 혼자 쓰기, 낱말 놀이)는 무료로 할 예정이에요. 낱말 만들기, 그림판, 내 낱말은 전체 열기로 쓸 수 있어요. 정확한 범위는 출시 때 알려 드릴게요.</p>
+    </details>
+    <details>
+      <summary>종이 학습지도 있나요?</summary>
+      <p>네. 보호자 메뉴의 “학습지 인쇄”에서 자음·모음·쌍자음·이중모음·겹받침별로 따라 쓰기 학습지, 글자 카드, 색칠 학습지를 A4로 뽑을 수 있어요. 프린터가 없으면 PDF로 저장해 보내면 돼요.</p>
+    </details>
+    <details>
+      <summary>아이폰·아이패드용도 있나요?</summary>
+      <p>지금은 Android 태블릿용만 준비하고 있어요.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 출시 알림 -->
+<section class="notify" id="notify">
+  <div class="wrap notify-in">
+    <h2>Google Play에 나오면 알려 드릴게요</h2>
+    <p>지금은 아이와 함께 마지막 다듬기를 하고 있어요. 알림 신청서는 곧 열어요.</p>
+    <!-- TODO: 알림 신청서(Google Form 등) 주소가 정해지면 아래 버튼을 링크로 바꾼다 -->
+    <span class="btn btn-off" aria-disabled="true">알림 신청서 준비 중</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="logo">한글콩콩</p>
+    <p>4~7세를 위한 펜으로 쓰는 한글 · Android 태블릿 · <a href="blog/">블로그</a> · <a href="privacy/">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
