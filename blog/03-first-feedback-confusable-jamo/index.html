@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6살 아들이 처음 써 본 다음 날: ㅅ·ㅈ·ㅊ을 못 가리던 한글 쓰기 판정과 빈 화면 — 한글콩콩 개발기 3편 — 한글콩콩</title>
+<meta name="description" content="여섯 살 아들의 첫 사용 후기로 찾은 버그 2개를 고친 기록이에요. ㅅ과 ㅈ을 같은 글자로 보던 쓰기 판정, 🏠를 두 번 누르면 생기던 빈 화면의 원인과 수정, 함께 넣은 효과음·점수·용돈까지.">
+<meta property="og:title" content="6살 아들이 처음 써 본 다음 날: ㅅ·ㅈ·ㅊ을 못 가리던 한글 쓰기 판정과 빈 화면 — 한글콩콩 개발기 3편 — 한글콩콩">
+<meta property="og:description" content="여섯 살 아들의 첫 사용 후기로 찾은 버그 2개를 고친 기록이에요. ㅅ과 ㅈ을 같은 글자로 보던 쓰기 판정, 🏠를 두 번 누르면 생기던 빈 화면의 원인과 수정, 함께 넣은 효과음·점수·용돈까지.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../img/chipmunk.png">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../">한글콩콩</a>
+    <a class="btn btn-small" href="../../#notify">출시 알림 받기</a>
+  </div>
+</header>
+
+<main class="doc blog">
+  <div class="wrap">
+    <p class="post-back"><a href="../">← 블로그 글 목록</a></p>
+    <h1>6살 아들이 처음 써 본 다음 날: ㅅ·ㅈ·ㅊ을 못 가리던 한글 쓰기 판정과 빈 화면 — 한글콩콩 개발기 3편</h1>
+    <p class="doc-meta">개발기 · 개발기 3편 · 2026-12-31</p>
+    <article class="post">
+<p>2편은 11월 19일 저녁, 태블릿에 처음 설치한 데서 끝났어요. 이번 글은 그다음 날 이야기예요. 아들이 써 본 뒤 나온 첫 사용 후기에서 버그 두 개가 나왔고, 11월 20일 오전 9시 50분 커밋 하나로 고쳐 v1.0.20을 냈어요. ㅅ·ㅈ·ㅊ을 못 가리던 판정, 🏠를 누르다 생긴 빈 화면, 함께 넣은 효과음·점수·용돈을 정리해 볼게요.</p>
+<h2>첫 사용 후기: 고칠 것 둘, 바라는 것 셋</h2>
+<ul><li><strong>고칠 것 1</strong>: 혼자 쓰기에서 ㅅ·ㅈ·ㅊ, ㅇ·ㅁ을 구분하지 못해요. ㅈ 문제에 ㅅ을 써도 맞다고 나올 수 있었어요.</li><li><strong>고칠 것 2</strong>: 홈에서 뒤로 스와이프하면 아무것도 없는 빈 화면이 나와요.</li><li><strong>바라는 것</strong>: 맞혔을 때 나는 소리, 점수와 용돈, 화면 속 캐릭터.</li></ul>
+<p>첫날 아들은 처음에는 재미있다고 했어요. 그런데 10분을 넘기지 못하고 그만뒀어요. 고칠 것이 여러 가지 보였어요.</p>
+<h2>너그러운 판정이 만든 구멍</h2>
+<p>혼자 쓰기는 아이가 쓴 글자를 두 가지 방법으로 봐요.</p>
+<ol><li><strong>글씨 인식기</strong>(Google ML Kit 디지털 잉크 인식): 쓴 획을 보고 "이 글자 같아요"라는 후보를 순서대로 내놓아요.</li><li><strong>모양 비교</strong>: 쓴 획과 표준 글자 모양이 얼마나 떨어져 있는지를 숫자(모양 거리)로 재요. 0에 가까울수록 같은 모양이에요.</li></ol>
+<p>예전 규칙은 자모 하나를 쓰는 문제에서 "인식 후보 <strong>상위 3개 안</strong>에 있거나, 모양 거리가 <strong>0.12 이하</strong>"면 정답이었어요. 아이 글씨는 삐뚤빼뚤하니 넉넉하게 잡은 기준이었어요. 문제는 서로 닮은 자모였어요.</p>
+<div class="tbl"><table><thead><tr><th>짝</th><th>모양 거리</th><th>기준 0.12와 비교</th></tr></thead><tbody><tr><td>ㄱ ↔ ㄴ</td><td>0.18</td><td>멀어서 구분됨</td></tr><tr><td>ㅅ ↔ ㅈ</td><td>0.088</td><td>기준보다 가까움</td></tr><tr><td>ㅇ ↔ ㅁ</td><td>0.081</td><td>기준보다 가까움</td></tr><tr><td>ㄷ ↔ ㅁ</td><td>0.056</td><td>기준보다 가까움</td></tr></tbody></table></div>
+<figure class="post-img"><img src="img/03-shape-distance.png" alt="자모 짝별 모양 거리와 0.12 기준선" loading="lazy"></figure>
+<p>ㅈ 문제에 ㅅ을 반듯하게 쓰면 모양 비교에서 통과했어요. 인식기가 ㅅ을 1등, ㅈ을 2등으로 내놓아도 "상위 3개 안"이라 통과했고요. 너그럽게 봐 주려던 규칙이 다른 글자까지 맞다고 해 주고 있었어요.</p>
+<h2>"얼마나 비슷한가" 대신 "누가 가장 가까운가"</h2>
+<p>기준을 이렇게 바꿨어요.</p>
+<ul><li><strong>자모 + 인식기</strong>: 후보 가운데 <strong>첫 번째 자모</strong>가 목표여야 정답. ㅈ 문제에 후보가 [ㅅ, ㅈ]이면 오답, [ㅈ, ㅅ]이면 정답이에요.</li><li><strong>자모 + 모양 비교</strong>: 거리 0.12 이하에 더해, 기본 자모 24자 중 <strong>목표가 가장 가까운 모양</strong>이어야 정답.</li><li><strong>음절</strong>: 헷갈리는 자음만 다른 글자(사↔자, 강↔감)가 목표보다 앞에 나오면 오답. 그 밖에는 예전처럼 상위 3개 안이면 정답이에요.</li></ul>
+<p>헷갈리는 묶음은 후기에 나온 그대로 코드에 한 줄로 적었어요. <code>val CONFUSABLE = listOf(setOf("ㅅ", "ㅈ", "ㅊ"), setOf("ㅇ", "ㅁ"))</code></p>
+<figure class="post-img"><img src="img/03-judge-before-after.png" alt="예전 판정과 바꾼 판정 비교: ㅈ 문제에 인식 후보가 ㅅ, ㅈ 순서일 때" loading="lazy"></figure>
+<p>테스트 케이스(WR-14~16)도 더했어요. ㅈ 문제에 ㅅ, ㅁ 문제에 ㅇ을 반듯하게 쓰면 오답이고, 자모 24자를 각자 바르게 쓰면 모두 정답인지까지 봐요. 가상 태블릿(에뮬레이터)에서도 인식기를 켜고 ㅈ 문제에 ㅅ은 오답, ㅈ은 정답인지 확인했어요(EM-30).</p>
+<p>1편에서 "판정을 얼마나 너그럽게 할지"는 제가 맡은 판단이라고 적었어요. 이번에 배운 건 너그러움에도 선이 있다는 거예요. 삐뚤게 쓴 ㅈ은 맞다고 해 줘도 되지만, ㅅ을 ㅈ이라고 해 주면 안 돼요.</p>
+<p>한계도 문서에 남겼어요. 인식 모델이 없으면 받침 없는 음절에서 사/자 같은 글자는 여전히 구분하지 못해요. 그래서 기기 점검에서 모델을 내려받아 두어야 해요.</p>
+<h2>🏠를 두 번 누르면 아무것도 없는 화면</h2>
+<p>앱 화면은 카드처럼 위로 쌓여요(백 스택, back stack). 맨 아래가 홈이고, 메뉴에 들어가면 그 위에 한 장이 얹혀요. 🏠나 ◀를 누르면 맨 위 카드를 한 장 걷어 내요(<code>popBackStack</code>).</p>
+<p>원인은 이 "걷어 내기"가 <strong>늘</strong> 실행된 거예요. 🏠를 두 번 누르거나 뒤로 스와이프와 🏠가 겹치면 두 장이 걷혀 홈까지 사라졌고, 빈 화면만 남았어요. 에뮬레이터에서 🏠 두 번으로 똑같이 재현했어요.</p>
+<figure class="post-img"><img src="img/03-back-stack.png" alt="화면 카드 더미: 🏠 두 번에 홈까지 걷혀 빈 화면이 되던 과정과 고친 뒤" loading="lazy"></figure>
+<p>고친 건 짧아요. 뒤에 화면이 있을 때만 닫게 했어요. <code>if (nav.previousBackStackEntry != null) nav.popBackStack()</code> 화면을 열 때는 <code>launchSingleTop</code>을 붙여, 같은 버튼을 빠르게 두 번 눌러도 같은 화면이 두 번 쌓이지 않게 했어요. 확인 항목(EM-29)에는 "🏠 두 번", "뒤로와 🏠 동시", "홈 메뉴 두 번 누른 뒤 🏠"을 넣었어요. 셋 다 홈으로 돌아와요.</p>
+<p>후기에는 "설정이 처음으로 돌아갔다"는 내용도 있었어요. 설정은 앱을 강제로 끄고 다시 열어도 그대로 남는 걸 확인했어요. 빈 화면에서 나오려고 앱을 지우고 다시 깔았다면 그때 지워졌을 수 있어요. 짐작으로 고치지 않고, 다시 생기면 상황을 알려 달라는 태블릿 확인 항목(DV-14)으로 남겼어요.</p>
+<h2>같이 넣은 것: 소리, 점수, 용돈, 캐릭터 자리</h2>
+<ul><li><strong>축하 효과음</strong>: 소리 파일 없이 코드로 만든 실로폰 같은 소리예요. 정답은 도→솔 약 0.4초, 축하는 도미솔도 + 미솔 약 1초. 저작권 걱정이 없어요.</li><li><strong>하루 점수</strong>: 정답 1개에 1점. 같은 날 같은 활동의 같은 글자는 1점만 줘요. 한 글자만 계속 써서 점수를 모으지 않게요.</li><li><strong>용돈</strong>: 보호자가 목표 점수와 금액을 정하고(기본 100점 = 1,000원), 목표를 채우면 홈의 🎁 버튼이 "용돈 받을 수 있어요!"로 바뀌어요. (12월 8일에 100점 고정, 20점마다 금액이 쌓여 보이게 바꿨어요.)</li><li><strong>캐릭터 자리</strong>: 그림 파일만 넣으면 나오는 자리를 먼저 만들었어요. 다람쥐 콩콩이가 들어온 이야기는 "화면이 바뀌어 온 길"에서 할게요.</li></ul>
+<p>소리와 점수, 용돈은 제가 부탁했고, "같은 날 같은 글자는 1점만"은 Claude가 제안했어요.</p>
+<p>용돈 기록을 담을 표가 늘면서 앱 안 데이터베이스(Room) 구조가 바뀌었어요. 옮기는 코드(Migration)를 빠뜨리면 업데이트할 때 기존 기록이 사라질 수 있어요. 2편에서 서명 키를 지킨 것과 같은 이유예요. DB 버전을 2로 올리고 옮기는 코드를 넣은 뒤, 에뮬레이터에서 예전 앱 위에 덮어 깔아 "어제 4점 + 오늘"처럼 예전 기록이 점수로 보이는지 확인했어요(EM-31).</p>
+<h2>정리</h2>
+<ul><li><strong>후기 다음 날 아침에 고친 버전</strong>: 커밋 하나에 파일 31개, 단위 테스트는 64개에서 78개로 늘었고 모두 통과했어요. 태블릿 확인(DV-14~18)은 따로 남겨 뒀어요.</li><li><strong>너그러운 판정에도 선이 있다</strong>: "충분히 비슷한가"만 보면 닮은 글자가 같이 통과해요. "목표가 가장 가까운가"를 함께 봐야 했어요.</li><li><strong>버튼이 한 번만 눌린다고 보지 않기</strong>: 두 번 누르기, 스와이프와 겹치기를 확인 항목에 넣었어요.</li><li><strong>기록은 업데이트 뒤에도 남아야 한다</strong>: DB 구조를 바꿀 때는 옮기는 코드와 덮어 설치 확인을 같이 해요.</li></ul>
+<p>Claude는 원인을 찾고 모양 거리를 재고, 코드·테스트·문서를 고치고, 에뮬레이터에서 재현과 확인을 했어요. 저는 아들이 써 본 결과를 후기로 정리해 전하고, 고칠 것과 더할 것을 요청했어요.</p>
+<p>다음 편은 혼자 쓰기 판정 자체를 들여다봐요. 펜으로 쓴 글자를 어떻게 알아보고, ㅏ가 오른쪽에 있는지 같은 자음·모음 자리는 어떻게 보는지 정리할게요.</p>
+<blockquote class="author-box"><p><strong>글쓴이 그라피</strong> — 24년차 개발자, 여섯 살 아들의 아빠. 아들의 한글 공부를 위해 AI와 함께 한글콩콩을 만들고 있어요.</p></blockquote>
+<blockquote class="app-box"><p><strong>한글콩콩</strong> — 펜으로 쓰는 4~7세 한글. 아이가 쓴 글자를 알아보고 자음·모음 자리까지 봐 줘요. 광고·구독 없음.</p><p>Android 태블릿용, Google Play 출시 준비 중이에요. <a href="../../#notify">출시 알림 받기</a></p></blockquote>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="logo">한글콩콩</p>
+    <p>4~7세를 위한 펜으로 쓰는 한글 · Android 태블릿 · <a href="../../blog/">블로그</a> · <a href="../../privacy/">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
